@@ -368,36 +368,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_functions_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(1);
 
 
-_modules_functions_js__WEBPACK_IMPORTED_MODULE_0__.isWebp();
 _modules_functions_js__WEBPACK_IMPORTED_MODULE_0__.burgerMenu();
 _modules_functions_js__WEBPACK_IMPORTED_MODULE_0__.popups();
 _modules_functions_js__WEBPACK_IMPORTED_MODULE_0__.phoneMask();
 
-/*==========================================================================
-Observer Animation
-============================================================================*/
-/* if (document.readyState === "complete") {
-   init();
-} else {
-   window.addEventListener("load", init);
-}
-
-function init() {
-   function onEntry(entry) {
-      entry.forEach(change => {
-         if (change.isIntersecting) {
-            change.target.classList.add('element-show');
-         }
-      });
-   }
-
-   let options = { threshold: [0.4] };
-   let observer = new IntersectionObserver(onEntry, options);
-   let elements = document.querySelectorAll('.element-animation');
-   for (let elm of elements) {
-      observer.observe(elm);
-   }
-} */
 
 /*========================================================================== 
 Reviews slider
@@ -466,6 +440,81 @@ function initGalleries() {
 }
 
 /*==========================================================================
+Anchor links 
+============================================================================*/
+function initAnchorActive() {
+   const links = document.querySelectorAll('a[href^="#"]:not([href="#"])');
+   const subLinks = document.querySelectorAll('.menu__sublink');
+   const toggles = document.querySelectorAll('.menu__toggle');
+
+   const courseIds = [
+      '#obshchiy-kurs-a2',
+      '#obshchiy-kurs-b1',
+      '#obshchiy-kurs-b2',
+      '#listening-course',
+      '#speaking-course',
+      '#grammar-course',
+      '#podgotovka-k-ege',
+      '#podgotovka-k-oge',
+      '#neftyanoy-angliyskiy',
+      '#dlya-psihologov',
+      '#intensiv',
+      '#kurs-pod-vashi-celi',
+   ];
+
+   function clearActive() {
+      links.forEach(el => el.classList.remove('decore'));
+      toggles.forEach(el => el.classList.remove('decore'));
+   }
+
+   function setActive(href) {
+      links.forEach(el => {
+         if (el.getAttribute('href') === href) {
+            el.classList.add('decore');
+         }
+      });
+   }
+
+   function setParentActive(subLink) {
+      const submenu = subLink.closest('.menu__submenu');
+      if (!submenu) return;
+
+      const parentItem = submenu.closest('.menu__item.has-submenu');
+      if (!parentItem) return;
+
+      const toggle = parentItem.querySelector('.menu__toggle');
+      if (toggle) {
+         toggle.classList.add('decore');
+      }
+   }
+
+   function setCoursesActiveIfNeeded(href) {
+      if (courseIds.includes(href)) {
+         const coursesLink = document.querySelector('a[href="#courses"]');
+         if (coursesLink) {
+            coursesLink.classList.add('decore');
+         }
+      }
+   }
+
+   links.forEach(link => {
+      link.addEventListener('click', () => {
+         const href = link.getAttribute('href');
+
+         clearActive();
+         setActive(href);
+
+         if (link.classList.contains('menu__sublink')) {
+            setParentActive(link);
+         }
+
+         setCoursesActiveIfNeeded(href);
+      });
+   });
+}
+
+
+/*==========================================================================
 Go Top
 ============================================================================*/
 function initGoTop() {
@@ -482,7 +531,6 @@ function initGoTop() {
    }
 
    toggleGoTop();
-
    window.addEventListener("scroll", toggleGoTop);
 }
 
@@ -494,7 +542,7 @@ function loaderInit() {
    initCertificatesSlider();
    initGalleries();
    initGoTop();
-
+   initAnchorActive();
 }
 
 document.addEventListener('DOMContentLoaded', loaderInit);

@@ -12,19 +12,28 @@
    <link rel="icon" type="image/png" sizes="512x512" href="img/fav/android-chrome-512x512.png">
    <link rel="apple-touch-icon" sizes="180x180" href="img/fav/apple-touch-icon.png">
    <link rel="icon" type="image/x-icon" href="img/fav/favicon.ico">
-   <!--<meta name="msapplication-TileColor" content="#000000">
-   <meta name="theme-color" content="#000000">-->
-   <!-- Meta Description -->
+   <meta name="msapplication-TileColor" content="#f8f8f8">
+   <meta name="theme-color" content="#f8f8f8">
+   <!-- Seo Tags -->
+   <title>Яшина Наталья</title>
    <meta name="description" content="">
+   <meta property="og:site_name" content="">
+   <meta property="og:locale" content="ru_RU">
    <meta property="og:title" content="">
    <meta property="og:description" content="">
    <meta property="og:url" content="">
+   <meta property="og:image" content="">
    <meta property="og:type" content="website">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:title" content="">
+   <meta name="twitter:description" content="">
+   <meta name="twitter:image" content="">
+   <link rel="canonical" href="">
+   <meta name="robots" content="index, follow">
    <!-- Styles -->
    <link rel="stylesheet" href="css/splide.min.css">
    <link rel="stylesheet" href="css/glightbox.min.css">
    <link rel="stylesheet" href="css/style.min.css">
-   <title>Яшина Наталья</title>
 </head>
 
 <body>
@@ -68,7 +77,7 @@
                   <a href="#courses" class="menu__link">Курсы</a>
                </li>
                <li class="menu__item">
-                  <a href="" class="menu__link">Блог</a>
+                  <a href="javascript:void(0)" class="menu__link">Блог</a>
                </li>
             </ul>
             <div class="header__info">
@@ -869,7 +878,7 @@
                <div class="footer__contacts-group">
                   <div class="footer__contacts-group-name">Электронная почта:</div>
                   <a href="mailto:yashinanatalya33@gmail.com" class="footer__contact">yashinanatalya33@gmail.com</a>
-                  <a href="yashpro33@yandex.ru" class="footer__contact">yashpro33@yandex.ru</a>
+                  <a href="mailto:yashpro33@yandex.ru" class="footer__contact">yashpro33@yandex.ru</a>
                </div>
             </div>
          </div>
@@ -930,6 +939,15 @@
             <button type="submit" class="btn">Запросить консультацию</button>
          </div>
       </form>
+      <div class="request__popup-thanks" style="display: none;">
+         <div class="request__popup-thanks-title-icon">
+            <img src="img/icons/check-circle-fill.svg" width="40" height="40" alt="check">
+         </div>
+         <div class="request__popup-thanks-title">Спасибо!</div>
+         <div class="request__popup-thanks-text">Ваша заявка отправлена! <br>
+            Мы свяжемся с вами в ближайшее время.</div>
+         <button type="button" class="request__popup-back popup__close btn">Вернуться</button>
+      </div>
       <button type="button" class="popup__close" aria-label="Закрыть">
          <img src="img/icons/close.svg" width="12" height="12" alt="close">
       </button>
