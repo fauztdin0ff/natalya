@@ -198,6 +198,10 @@ function burgerMenu() {
 /*---------------------------------------------------------------------------
 Попапы
 ---------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------
+Попапы + субпопапы
+---------------------------------------------------------------------------*/
+
 function popups() {
    if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initPopups);
@@ -208,17 +212,39 @@ function popups() {
 
 function initPopups() {
    const POPUP_SELECTOR = ".popup";
-   const OPEN_BTN_SELECTOR = ".open-popup";
-   const ACTIVE_CLASS = "show";
-   const BODY_ACTIVE_CLASS = "popup-opened";
+   const SUBPOPUP_SELECTOR = ".subpopup";
 
-   let activeButton = null;
+   const OPEN_POPUP_BTN = ".open-popup";
+   const OPEN_SUBPOPUP_BTN = ".open-subpopup";
+
+   const ACTIVE_CLASS = "show";
+   const BODY_POPUP_CLASS = "popup-opened";
+   const BODY_SUB_CLASS = "subpopup-opened";
+
+   let activePopupButton = null;
 
    // =========================
-   // OPEN / SWITCH POPUPS
+   // OPEN POPUP / SUBPOPUP
    // =========================
    document.addEventListener("click", (e) => {
-      const button = e.target.closest(OPEN_BTN_SELECTOR);
+      // -------- SUBPOPUP --------
+      const subBtn = e.target.closest(OPEN_SUBPOPUP_BTN);
+      if (subBtn) {
+         e.preventDefault();
+         e.stopPropagation();
+         e.stopImmediatePropagation();
+
+         const subId = subBtn.dataset.subpopup;
+         const subpopup = document.getElementById(subId);
+
+         if (!subpopup) return;
+
+         openSubpopup(subpopup);
+         return;
+      }
+
+      // -------- POPUP --------
+      const button = e.target.closest(OPEN_POPUP_BTN);
       if (!button) return;
 
       e.preventDefault();
@@ -234,7 +260,7 @@ function initPopups() {
          `${POPUP_SELECTOR}.${ACTIVE_CLASS}`
       );
 
-      if (activeButton === button && currentPopup) {
+      if (activePopupButton === button && currentPopup) {
          closePopup(currentPopup);
          return;
       }
@@ -247,21 +273,38 @@ function initPopups() {
    });
 
    // =========================
-   // CLOSE POPUPS (overlay / close btn / outside)
+   // CLOSE POPUP / SUBPOPUP
    // =========================
    document.addEventListener("click", (e) => {
-      const openPopupEl = document.querySelector(
+      // SUBPOPUP close
+      const openSub = document.querySelector(
+         `${SUBPOPUP_SELECTOR}.${ACTIVE_CLASS}`
+      );
+
+      if (openSub) {
+         const isCloseBtn = e.target.closest(".subpopup__close");
+         const isInside = e.target.closest(".subpopup__body");
+
+         if (isCloseBtn || !isInside) {
+            closeSubpopup(openSub);
+            return;
+         }
+      }
+
+      // POPUP close
+      const openPopup = document.querySelector(
          `${POPUP_SELECTOR}.${ACTIVE_CLASS}`
       );
-      if (!openPopupEl) return;
 
-      if (e.target.closest(OPEN_BTN_SELECTOR)) return;
+      if (!openPopup) return;
+
+      if (e.target.closest(OPEN_POPUP_BTN)) return;
 
       const isCloseBtn = e.target.closest(".popup__close");
-      const isInsideBody = e.target.closest(".popup__body");
+      const isInside = e.target.closest(".popup__body");
 
-      if (isCloseBtn || !isInsideBody) {
-         closePopup(openPopupEl);
+      if (isCloseBtn || !isInside) {
+         closePopup(openPopup);
       }
    });
 
@@ -271,38 +314,60 @@ function initPopups() {
    document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
 
-      const openPopupEl = document.querySelector(
+      const openSub = document.querySelector(
+         `${SUBPOPUP_SELECTOR}.${ACTIVE_CLASS}`
+      );
+
+      if (openSub) {
+         closeSubpopup(openSub);
+         return;
+      }
+
+      const openPopup = document.querySelector(
          `${POPUP_SELECTOR}.${ACTIVE_CLASS}`
       );
-      if (!openPopupEl) return;
 
-      closePopup(openPopupEl);
+      if (openPopup) {
+         closePopup(openPopup);
+      }
    });
 
    // =========================
-   // HELPERS
+   // HELPERS POPUP
    // =========================
    function openPopup(popup, button) {
       popup.classList.add(ACTIVE_CLASS);
-      document.body.classList.add(BODY_ACTIVE_CLASS);
+      document.body.classList.add(BODY_POPUP_CLASS);
 
       if (button) {
          button.classList.add("active");
-         activeButton = button;
+         activePopupButton = button;
       }
    }
 
    function closePopup(popup) {
       popup.classList.remove(ACTIVE_CLASS);
-      document.body.classList.remove(BODY_ACTIVE_CLASS);
+      document.body.classList.remove(BODY_POPUP_CLASS);
 
-      if (activeButton) {
-         activeButton.classList.remove("active");
-         activeButton = null;
+      if (activePopupButton) {
+         activePopupButton.classList.remove("active");
+         activePopupButton = null;
       }
    }
-}
 
+   // =========================
+   // HELPERS SUBPOPUP
+   // =========================
+   function openSubpopup(subpopup) {
+      subpopup.classList.add(ACTIVE_CLASS);
+      document.body.classList.add(BODY_SUB_CLASS);
+   }
+
+   function closeSubpopup(subpopup) {
+      subpopup.classList.remove(ACTIVE_CLASS);
+      document.body.classList.remove(BODY_SUB_CLASS);
+   }
+}
 
 /***/ })
 /******/ 	]);
